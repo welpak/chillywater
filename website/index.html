@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Chilly Water — Pure Canned Perfection</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  
+  <link rel="stylesheet" href="css/styles.css??v=1.1.27">
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.180.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  
+  <div id="webgl-container"></div>
+
+  <header class="site-header">
+    <div class="nav-inner">
+      <div class="brand">
+        <a class="brand-mark" href="https://chillywater.welpakco.com/">Chilly Water</a>
+      </div>
+
+      <nav class="nav-links shadow-pop">
+        <a href="https://cw.welpakco.com/"><b>Home</b></a>
+        <a href="https://cw.welpakco.com/pricing"><b>Subscriptions</b></a>
+        <a href="https://cw.welpakco.com/shop"><b>Merchandise</b></a>
+        <a href="https://cw.welpakco.com/event"><b>Events</b></a>
+        <a href="https://cw.welpakco.com/about-us"><b>Our Story</b></a>
+        <a href="https://cw.welpakco.com/jobs"><b>Career</b></a>
+        <a href="https://cw.welpakco.com/contactus"><b>Contact Us</b></a>
+      </nav>
+
+      <button class="mobile-toggle" aria-label="Open Menu">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-menu-overlay">
+    <nav class="mobile-links">
+      <a href="https://cw.welpakco.com/"><b>Home</b></a>
+      <a href="https://cw.welpakco.com/pricing"><b>Subscriptions</b></a>
+      <a href="https://cw.welpakco.com/shop"><b>Merchandise</b></a>
+      <a href="https://cw.welpakco.com/event"><b>Events</b></a>
+      <a href="https://cw.welpakco.com/about-us"><b>Our Story</b></a>
+      <a href="https://cw.welpakco.com/jobs"><b>Career</b></a>
+      <a href="https://cw.welpakco.com/contactus"><b>Contact Us</b></a>
+    </nav>
+  </div>
+
+  <main>
+    <section id="hero" class="hero-section">
+      <div class="hero-content">
+        <div class="hero-text">
+          <h1 class="hero-title">From Ice to Pure Canned Perfection</h1>
+          <p class="hero-subtitle">Sourced from deep beneath the earth’s surface and refined to perfection, Chilly Water delivers unmatched purity and taste in every sip.</p>
+          <div class="hero-ctas">
+            <a href="#store" class="btn btn-primary">Order Now</a>
+            <a href="#why-cans" class="btn btn-ghost">Why Cans?</a>
+          </div>
+          <div class="hero-badges">
+            <span><b>#1 American water in purity</b></span>
+            <span><b>#2 purest water globally</b></span>
+          </div>
+        </div>
+        
+        <div class="hero-visual-placeholder"></div>
+      </div>
+      <div class="hero-scroll-indicator">
+        <span>Dive Deeper</span>
+        <div class="mouse"><div class="wheel"></div></div>
+      </div>
+    </section>
+
+    <section class="section section-dark reveal-on-scroll" id="value-prop">
+      <div class="section-inner">
+        <div class="section-header">
+          <h2 class="section-title">Why Chilly Water</h2>
+          <p class="section-lead">Pure, clean, and proudly canned for a better planet — no fluoride, chlorine, microplastics, or PFAS. Just ultra-purified water.</p>
+        </div>
+        <div class="feature-strip">
+          <div class="feature-card">
+            <h3>Fast Nationwide Shipping</h3>
+            <p>Get chilled-ready cans delivered directly to your door anywhere in the continental U.S.</p>
+          </div>
+          <div class="feature-card">
+            <h3>No Chemicals or Additives</h3>
+            <p>No added electrolytes, no nonsense — just clean, straightforward hydration.</p>
+          </div>
+          <div class="feature-card">
+            <h3>100% Recyclable Cans</h3>
+            <p>Infinitely recyclable aluminum cans that protect purity and the planet.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-light reveal-on-scroll" id="store">
+      <div class="section-inner">
+        <div class="section-header">
+          <h2 class="section-title">Shop Chilly Water Online</h2>
+          <p class="section-lead">Choose purified or sparkling, from easy 6-packs to full 24-pack cases.</p>
+        </div>
+        <div class="product-grid">
+          <article class="product-card">
+            <img src="media/images/6pack.jpg" alt="Chilly Water Purified 6-pack" onerror="this.style.display='none'" />
+            <h3>Purified Water — 6 Pack</h3>
+            <p>Perfect for trying Chilly Water or stocking your work bag and gym kit.</p>
+            <button class="btn btn-outline">View in Store</button>
+          </article>
+          <article class="product-card">
+            <img src="media/images/12pack.jpg" alt="Chilly Water Purified 12-pack" onerror="this.style.display='none'" />
+            <h3>Purified Water — 12 Pack</h3>
+            <p>The go-to case for weekly home hydration or office fridges.</p>
+            <button class="btn btn-outline">View in Store</button>
+          </article>
+          <article class="product-card">
+            <img src="media/images/24pack.jpg" alt="Chilly Water Purified 24-pack" onerror="this.style.display='none'" />
+            <h3>Purified Water — 24 Pack</h3>
+            <p>Stock up once, stay ready for guests, road trips, or game days.</p>
+            <button class="btn btn-outline">View in Store</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-dark reveal-on-scroll" id="why-cans">
+      <div class="section-inner section-split">
+        <div class="section-copy">
+          <h2 class="section-title">Why Cans, Not Plastic?</h2>
+          <p class="section-lead">Aluminum protects purity. It keeps water colder, doesn’t shed microplastics, and is infinitely recyclable.</p>
+          <ul class="bullet-list">
+            <li><strong>No BPA, No Plastic Leaching</strong> — BPANI-lined cans keep your water pristine.</li>
+            <li><strong>Infinitely Recyclable</strong> — Aluminum cycles forever; plastic doesn’t.</li>
+            <li><strong>Stays Colder</strong> — Cans chill faster and stay cold longer.</li>
+          </ul>
+        </div>
+        <div class="section-media glass-card">
+          <h3>Every Can Counts</h3>
+          <p>A portion of proceeds goes towards advancing biodegradable plastic alternatives for a cleaner planet.</p>
+          <p class="tagline">Reduce Plastic Waste: <span class="badge">#drinkchillywater</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-light reveal-on-scroll" id="water-quality">
+      <div class="section-inner section-split">
+        <div class="section-copy">
+          <h2 class="section-title">The Cleanest Drinking Water</h2>
+          <p class="section-lead">Sourced from the Black Creek Aquifer and purified with a five-step process — softened, filtered, reverse osmosis, UV, and ozone polishing.</p>
+          <ul class="bullet-list">
+            <li>Free from fluoride, chlorine, microplastics, and PFAS.</li>
+            <li>BPANI can liners — food-safe and BPA non-intent.</li>
+            <li>Ranked #1 among American water brands and #2 globally by H2Oscore.</li>
+          </ul>
+        </div>
+        <div class="section-media">
+          <div class="stats-grid">
+            <div class="stat"><div class="stat-number">5</div><div class="stat-label">Step Purification</div></div>
+            <div class="stat"><div class="stat-number">88 / 100</div><div class="stat-label">H2Oscore Rating</div></div>
+            <div class="stat"><div class="stat-number">0</div><div class="stat-label">Additives</div></div>
+            <div class="stat"><div class="stat-number">100%</div><div class="stat-label">Recyclable Cans</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-highlight reveal-on-scroll" id="vendor">
+      <div class="section-inner section-highlight-inner">
+        <div class="section-copy">
+          <h2 class="section-title">Become a Vendor</h2>
+          <p class="section-lead">Stock America’s purest canned water in your stores, coolers, offices, and events.</p>
+        </div>
+        <div class="section-cta-group">
+          <button class="btn btn-primary">Vendor Inquiry</button>
+          <button class="btn btn-primary">Buy a Pallet</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-dark reveal-on-scroll" id="contact">
+      <div class="section-inner footer-grid">
+        <div class="footer-col">
+          <h3 class="footer-title">Chilly Water</h3>
+          <p>Pure canned water from the Black Creek Aquifer — proudly made in Eastern North Carolina.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <p>2466 Poole Rd<br />Kinston, NC 28504</p>
+          <p>info@chillywater.com</p>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul class="footer-links">
+            <li><a href="#store">Shop Online</a></li>
+            <li><a href="#water-quality">Water Quality</a></li>
+            <li><a href="#story">Our Story</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2025 Chilly Water.</span>
+        <span>All Rights Reserved.</span>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+  <script>
+    console.log("Checking for image accessibility...");
+    const imgPath = "./media/images/cans.png";
+    
+    fetch(imgPath)
+      .then(response => {
+        if (!response.ok) {
+          alert("ERROR: The server cannot find the image file.\n\nPath looked for: " + imgPath);
+        } else {
+          console.log("SUCCESS: Image file is accessible.");
+        }
+      })
+      .catch(error => {
+        alert("CRITICAL ERROR: Browser blocked the image load.\n\nReason: " + error.message);
+      });
+  </script>
+
+  <script type="module" src="js/main.js?v=1.1.51"></script>
+</body>
+</html>

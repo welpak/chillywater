@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Real Stitched Can Test</title>
+  <style>
+    body { margin: 0; overflow: hidden; background-color: #111; }
+    canvas { display: block; }
+    #info {
+      position: absolute; top: 20px; width: 100%; text-align: center;
+      color: #ccc; font-family: sans-serif; font-size: 14px; pointer-events: none;
+      text-transform: uppercase; letter-spacing: 2px;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+    }
+    #loading {
+      position: absolute; top: 50%; width: 100%; text-align: center;
+      color: white; font-family: sans-serif; font-size: 20px;
+      transition: opacity 0.5s; pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="info">Real Can Stitching Test • Drag to Rotate</div>
+  <div id="loading">Loading Images & Stitching Texture...</div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+  <script>
+    // --- CONFIGURATION ---
+    // Make sure these match your actual file names in the folder!
+    const IMAGES = {
+      front: 'media/images/can_front.png',
+      back:  'media/images/can_back.png', 
+      nutrition: 'media/images/can_nutrition.png'
+    };
+
+    // --- SETUP SCENE ---
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x111111);
+
+    const camera = new THREE.PerspectiveCamera(35, window.innerWidth / window.innerHeight, 0.1, 100);
+    camera.position.set(0, 0, 12);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.outputEncoding = THREE.sRGBEncoding;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.1;
+    document.body.appendChild(renderer.domElement);
+
+    const controls = new THREE.OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+
+    // --- LIGHTING ---
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
+    scene.add(ambientLight);
+
+    const mainLight = new THREE.DirectionalLight(0xffffff, 1.5);
+    mainLight.position.set(5, 5, 10);
+    scene.add(mainLight);
+
+    const rimLight = new THREE.SpotLight(0x54c3ff, 4.0);
+    rimLight.position.set(-10, 8, -5);
+    rimLight.lookAt(0, 0, 0);
+    scene.add(rimLight);
+
+    // --- TEXTURE STITCHER ---
+    function stitchCanTexture() {
+        const loader = new THREE.ImageLoader();
+        
+        // Load all 3 images
+        Promise.all([
+            loadImg(loader, IMAGES.front),
+            loadImg(loader, IMAGES.back),
+            loadImg(loader, IMAGES.nutrition)
+        ]).then(images => {
+            const [imgFront, imgBack, imgNut] = images;
+            
+            // Create a canvas to stitch them
+            // Standard can aspect ratio is roughly 2:1 when unrolled
+            const canvas = document.createElement('canvas');
+            const w = 2048; 
+            const h = 1024; 
+            canvas.width = w; 
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+
+            // Fill background (Can Silver)
+            ctx.fillStyle = '#dcdcdc'; 
+            ctx.fillRect(0, 0, w, h);
+
+            // --- STITCHING LOGIC ---
+            // A cylinder texture wraps 360 degrees.
+            // We need to place images at:
+            // 0% (Front), 33% (Nutrition), 66% (Back) roughly.
+            
+            // 1. Draw Front (Center) - Cover ~40% width
+            drawImageProp(ctx, imgFront, 0, 0, w * 0.45, h);
+            
+            // 2. Draw Nutrition (Right) - Cover ~27% width
+            drawImageProp(ctx, imgNut, w * 0.45, 0, w * 0.275, h);
+
+            // 3. Draw Back (Left/Wrap) - Cover ~27% width
+            drawImageProp(ctx, imgBack, w * 0.725, 0, w * 0.275, h);
+
+            // Create Texture from Stitched Canvas
+            const texture = new THREE.CanvasTexture(canvas);
+            texture.encoding = THREE.sRGBEncoding;
+            texture.anisotropy = 16;
+            
+            // Build the Can with this new texture
+            buildCanMesh(texture);
+            
+            // Hide loading text
+            document.getElementById('loading').style.display = 'none';
+
+        }).catch(err => {
+            console.error("Error loading images:", err);
+            document.getElementById('loading').innerHTML = "Error: Could not load images.<br>Did you run a Local Server?";
+            document.getElementById('loading').style.color = "red";
+        });
+    }
+
+    // Helper to load image as Promise
+    function loadImg(loader, url) {
+        return new Promise((resolve, reject) => {
+            loader.load(url, image => resolve(image), undefined, err => reject(err));
+        });
+    }
+
+    // Helper to draw image "Cover" style (crop to fit)
+    function drawImageProp(ctx, img, x, y, w, h) {
+        // Simple draw for now - assumes images are already cropped to label
+        // To make it blend better, we can add a slight blur at edges if needed
+        ctx.drawImage(img, x, y, w, h);
+    }
+
+    // --- BUILD MESH ---
+    function buildCanMesh(labelTexture) {
+        // 1. Metal Material (Top/Bottom)
+        // We generate a quick brushed metal texture for the lid
+        const metalCanvas = document.createElement('canvas');
+        metalCanvas.width = 512; metalCanvas.height = 512;
+        const mCtx = metalCanvas.getContext('2d');
+        const grad = mCtx.createRadialGradient(256, 256, 10, 256, 256, 256);
+        grad.addColorStop(0, '#fff'); grad.addColorStop(1, '#999');
+        mCtx.fillStyle = grad; mCtx.fillRect(0,0,512,512);
+        // Draw tab circles
+        mCtx.beginPath(); mCtx.arc(256,256,240,0,Math.PI*2); mCtx.strokeStyle="#666"; mCtx.stroke();
+        const metalTex = new THREE.CanvasTexture(metalCanvas);
+
+        const metalMat = new THREE.MeshStandardMaterial({
+            map: metalTex, roughness: 0.3, metalness: 0.8,
+        });
+
+        // 2. Label Material
+        const labelMat = new THREE.MeshStandardMaterial({
+            map: labelTexture,
+            roughness: 0.4,
+            metalness: 0.3, // Slight metallic sheen for the can
+        });
+
+        // 3. Geometry
+        const geometry = new THREE.CylinderGeometry(1.2, 1.2, 4.0, 64);
+        
+        // 4. Apply Materials [Side, Top, Bottom]
+        const mesh = new THREE.Mesh(geometry, [labelMat, metalMat, metalMat]);
+        
+        // Correct rotation
+        mesh.rotation.y = -Math.PI / 1.5; 
+        
+        scene.add(mesh);
+        
+        // Animation Loop
+        const tick = () => {
+            requestAnimationFrame(tick);
+            mesh.rotation.y += 0.005; // Slow spin to see the stitching
+            controls.update();
+            renderer.render(scene, camera);
+        };
+        tick();
+    }
+
+    // Run
+    stitchCanTexture();
+
+    // Resize
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+  </script>
+</body>
+</html>
